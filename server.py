@@ -22,6 +22,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if urlparse(self.path).path in ("/", "/chess.html"):
             self.reply(200, (ROOT / "chess.html").read_bytes(), "text/html; charset=utf-8")
+        elif urlparse(self.path).path == "/ronaldo.png":
+            self.reply(200, (ROOT / "ronaldo.png").read_bytes(), "image/png")
         else:
             self.reply(404, {"error": "Not found"})
 
@@ -72,4 +74,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print("Chess: http://localhost:8000", flush=True)
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8000"))), Handler).serve_forever()
+
 
