@@ -43,16 +43,17 @@ function render(){let board=document.querySelector('#board');board.innerHTML='';
 let available=all(s).length,chk=check(s,s.turn),side=s.turn==='w'?'Белые':'Чёрные';document.querySelector('#status').textContent=!available?(chk?'Мат. Победили '+(s.turn==='w'?'чёрные':'белые'):'Пат. Ничья'):side+' ходят'+(chk?' · Шах':'');document.querySelector('#moves').textContent=history.map((h,i)=>(i%2===0?(i/2+1)+'. ':'')+h.notation).join('  ')}
 let room=null,myColor=null,token=null,remote=false,busy=false,ready=false,version=0;
 const ns=document.querySelector('#networkStatus');
-async function api(path,data){let res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j=await res.json();if(!res.ok)throw Error(j.error||'Ошибка соединения');return j}
+async function api(path,data){let res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j=await res.json();if(!res.ok){let e=Error(j.error||'Ошибка соединения');e.status=res.status;throw e}return j}
 async function enter(kind){try{let j=await api(kind,{code:document.querySelector('#roomCode').value.trim().toUpperCase()});room=j.code;myColor=j.color;token=j.token;version=0;remote=true;reset();remote=false;ns.textContent='Код: '+room;await sync()}catch(e){ns.textContent='Нет соединения с сервером или неверный код.'}}
 function createRoom(){enter('create')}
 function joinRoom(){enter('join')}
-async function sync(){if(!room||busy)return;try{let j=await api('state',{code:room,token});ready=j.ready;if(j.moves.length!==version){remote=true;reset();for(let entry of j.moves){let m=all(s).find(v=>JSON.stringify(v.from)===JSON.stringify(entry.m.from)&&JSON.stringify(v.to)===JSON.stringify(entry.m.to));if(m)commit(m,entry.pr)}remote=false;version=j.moves.length}ns.textContent='Код: '+room+' · '+(myColor==='w'?'Белые':'Чёрные')+' · '+(ready?'Игра началась':'Ожидание соперника')}catch(e){remote=false;ns.textContent='Связь потеряна. Повторяем подключение.'}}
+async function sync(){if(!room||busy)return;try{let j=await api('state',{code:room,token});ready=j.ready;if(j.moves.length!==version){remote=true;reset();for(let entry of j.moves){let m=all(s).find(v=>JSON.stringify(v.from)===JSON.stringify(entry.m.from)&&JSON.stringify(v.to)===JSON.stringify(entry.m.to));if(m)commit(m,entry.pr)}remote=false;version=j.moves.length}ns.textContent='Код: '+room+' · '+(myColor==='w'?'Белые':'Чёрные')+' · '+(ready?'Игра началась':'Ожидание соперника')}catch(e){remote=false;if(e.status===404||e.status===403){room=null;token=null;ready=false;version=0;myColor=null;reset();ns.textContent='Комната завершена или недоступна. Создайте новую комнату или войдите по новому коду.'}else ns.textContent='Связь потеряна. Повторяем подключение.'}}
 async function sendMove(m,pr){if(busy)return;busy=true;try{await api('move',{code:room,token,version,m,pr});version=-1}catch(e){ns.textContent=e.message;version=-1}finally{busy=false;await sync()}}
 function newOnline(){room=null;token=null;ready=false;version=0;ns.textContent='Локальная партия';reset()}
 setInterval(sync,1200);
 reset();
 </script></html>
+
 
 
 
