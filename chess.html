@@ -32,4 +32,16 @@ button:focus-visible{outline:2px solid #f5cf7a}
 
 .player-card.b{border-color:#e8bc66;background:repeating-linear-gradient(90deg,#17458b 0 25%,#9c2442 25% 50%)}
 .b .player-name{background:#17376e;color:#ffe4a3}.b .role-badge{background:#942842;color:#fff4d9}
+
+.player-card{inset:3% 6% 4%!important;border:1px solid #d5c9a8;border-radius:12px;background:radial-gradient(ellipse at 50% 28%,#fff5d5a8,#c2b89155 72%,#958c6a55);box-shadow:0 2px 5px #163a25aa;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.player-card.b{background:radial-gradient(ellipse at 50% 25%,#5878aa,#263a63 75%);border-color:#e1bb69}
+.chess-figure{display:block;width:87%;height:72%;flex:1;min-height:0;filter:drop-shadow(0 2px 1px #112c2580)}
+.chess-figure.w{fill:#fff1ce;stroke:#715c3c}.chess-figure.b{fill:#263553;stroke:#e1c78a}.chess-figure.w .figure-detail{stroke:#ba9d65}.chess-figure.b .figure-detail{stroke:#a8b7d5}
+.player-name,.b .player-name{position:static;width:100%;font-size:clamp(7px,1vw,12px);line-height:1.15;background:transparent;color:#20283c;text-overflow:ellipsis}
+.b .player-name{color:#fff3d4}.figure-label{font:650 clamp(7px,.8vw,10px)/1.2 system-ui;color:#554b36;padding-bottom:2px}.b .figure-label{color:#e9d8a8}
+.squad-editor{width:min(650px,94vw);max-height:88vh;overflow:auto;background:#24334c;border:1px solid #d5b875;border-radius:14px;padding:20px;box-shadow:0 15px 50px #0006}
+.squad-editor h2{margin:0;color:#ffe1a0}.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}.editor-grid label{position:static;display:flex;flex-direction:column;font:600 12px system-ui;color:#e3ddc9}.editor-grid select,.legend-select{background:#152238;color:#fff4d6;border:1px solid #78849b;border-radius:7px;padding:7px;font:14px system-ui;min-width:0}.editor-tabs .active{background:#e8c378}
+.mascot-bubble{bottom:42px;max-width:175px;font-size:12px;pointer-events:auto}.mascot-bubble strong,.mascot-bubble span,.mascot-bubble a{display:block}.mascot-bubble a{font-size:10px;color:#51614e;margin-top:3px}.legend-select{position:fixed;right:40px;bottom:118px;pointer-events:auto;font-size:11px;max-width:180px;padding:5px}
+.mascot-runner{width:265px}@keyframes wander{from{left:0}to{left:calc(100% - 275px)}}
+@media(max-width:680px){.player-name,.b .player-name{font-size:clamp(6px,1.55vw,10px)}.figure-label{font-size:clamp(6px,1.3vw,9px)}.player-card{border-radius:6px}.editor-grid{gap:7px}.editor-grid select{font-size:12px}}
 </style></head><body><div id="root"></div><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script><script src="/app.js"></script></body></html>

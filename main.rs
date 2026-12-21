@@ -5,17 +5,25 @@ use std::{collections::HashMap, sync::{Arc,Mutex}};
 use uuid::Uuid;
 
 #[derive(Default)]
-struct Room { white:String, black:Option<String>, moves:Vec<Value> }
+struct Room { white:String, black:Option<String>, moves:Vec<Value>, roster:Option<Value> }
 type Shared = Arc<Mutex<HashMap<String,Room>>>;
 #[derive(Deserialize,Default)]
-struct Request { code:Option<String>, token:Option<String>, version:Option<usize>, m:Option<Value>, pr:Option<String> }
+struct Request { code:Option<String>, token:Option<String>, version:Option<usize>, m:Option<Value>, pr:Option<String>, roster:Option<Value> }
 fn error(status:StatusCode, msg:&str)->(StatusCode,Json<Value>){(status,Json(json!({"error":msg})))}
 fn token()->String { Uuid::new_v4().simple().to_string() }
 async fn api(State(rooms):State<Shared>,Path(action):Path<String>,Json(req):Json<Request>)->(StatusCode,Json<Value>){
  let mut rooms=rooms.lock().unwrap();
  if action=="create" {
+  if let Some(ref roster)=req.roster {
+   let valid_side=|key:&str,lo:u64,hi:u64| {
+    let Some(a)=roster.get(key).and_then(|v|v.as_array()) else {return false};
+    let mut ids=std::collections::HashSet::new();
+    a.len()==16 && a.iter().all(|v|v.as_u64().map_or(false,|n|n>=lo && n<hi && ids.insert(n)))
+   };
+   if !valid_side("home",0,26) || !valid_side("away",26,53) {return error(StatusCode::BAD_REQUEST,"Некорректный состав")}
+  }
   let code=loop {let c=Uuid::new_v4().simple().to_string()[..8].to_uppercase(); if !rooms.contains_key(&c){break c}};
-  let t=token(); rooms.insert(code.clone(),Room{white:t.clone(),..Room::default()});
+  let t=token(); rooms.insert(code.clone(),Room{white:t.clone(),roster:req.roster,..Room::default()});
   return (StatusCode::OK,Json(json!({"code":code,"token":t,"color":"w"})));
  }
  let code=req.code.unwrap_or_default().trim().to_uppercase();
@@ -27,7 +35,7 @@ async fn api(State(rooms):State<Shared>,Path(action):Path<String>,Json(req):Json
  }
  let t=req.token.unwrap_or_default();
  let side=if t==room.white {"w"} else if room.black.as_ref()==Some(&t) {"b"} else {return error(StatusCode::FORBIDDEN,"Нет доступа")};
- if action=="state" {return (StatusCode::OK,Json(json!({"moves":room.moves,"ready":room.black.is_some()})))}
+ if action=="state" {return (StatusCode::OK,Json(json!({"moves":room.moves,"ready":room.black.is_some(),"roster":room.roster})))}
  if action=="move" {
   if room.black.is_none() || req.version!=Some(room.moves.len()) || side!=if room.moves.len()%2==0 {"w"} else {"b"} {
    return error(StatusCode::CONFLICT,"Подождите своего хода")
