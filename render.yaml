@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: chess-online
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
