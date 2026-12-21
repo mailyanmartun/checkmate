@@ -1,8 +1,48 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шахматы</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172522;color:#edf2e8;font:16px system-ui;min-height:100vh;display:grid;place-items:center}main{width:min(94vw,850px);padding:22px 0}h1{font:42px Georgia;margin:0}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}small{color:#aabdb2}section{display:flex;gap:22px;align-items:flex-start}#board{width:min(68vw,620px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:6px solid #30463c;border-radius:8px;overflow:hidden}.sq{border:0;position:relative;display:grid;place-items:center;padding:0;cursor:pointer;aspect-ratio:1;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(23px,5.6vw,65px);line-height:1}.light{background:#e5dfc5}.dark{background:#72947d}.white{color:#fff8df;text-shadow:0 1px 2px #172522,1px 0 #172522,-1px 0 #172522,0 -1px #172522}.black{color:#202d29}.selected{background:#e6b958}.last{box-shadow:inset 0 0 0 4px #d5ad59}.hint:after{content:"";position:absolute;width:25%;aspect-ratio:1;border-radius:50%;background:#21392f66}.capture:after{width:85%;background:transparent;border:4px solid #21392f77}label{position:absolute;font:11px system-ui;color:#273d32;pointer-events:none}.rank{top:2px;left:3px}.file{bottom:2px;right:3px}aside{flex:1;background:#23352e;border-radius:12px;padding:18px;min-width:155px}button.action{background:#dce7d7;color:#23352e;border:0;padding:10px 14px;border-radius:7px;cursor:pointer;margin:5px 3px 5px 0;font-weight:600}#moves{max-height:210px;overflow:auto;line-height:1.8;color:#c2d2c5}#status{font-size:21px;font-weight:650;margin-bottom:12px}dialog{border:0;border-radius:12px;background:#23352e;color:white} @media(max-width:680px){section{flex-direction:column}#board{width:94vw}.sq{font-size:8vw}aside{width:100%}}
-.piece{width:91%;height:91%;display:block;filter:drop-shadow(0 2px 1px #18251e38)}.piece.w{fill:#fff4d9;stroke:#594c38;color:#594c38}.piece.b{fill:#263932;stroke:#101e19;color:#c0cfb9}.sq.white,.sq.black{text-shadow:none}.action .piece{width:42px;height:42px}.coach{margin-top:20px;display:flex;align-items:center;gap:12px;background:#30463c;border-radius:12px;padding:12px;overflow:hidden}.coach img{width:72px;height:80px;object-fit:cover;object-position:top;border-radius:10px;animation:coachBob 2.4s ease-in-out infinite}.coach strong{display:block;color:#ffdc91}.coach p{margin:4px 0;font-size:14px}.coach button{background:none;border:0;color:#c2d2c5;cursor:pointer;padding:0;font-size:12px;text-decoration:underline}@keyframes coachBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.coach img{animation:none}}</style>
-<main><header><div><h1>Шахматы</h1><small>Партия на одном устройстве</small></div></header><section><div id="board"></div><aside><div id="status"></div><small>Выберите фигуру и клетку для хода.</small><p><button class="action" onclick="undo()">Отменить ход</button><button class="action" onclick="reset()">Новая партия</button></p><div id="online"><hr><strong>Сетевая игра</strong><p><button class="action" onclick="createRoom()">Создать комнату</button></p><input id="roomCode" placeholder="Код комнаты" maxlength="12"><button class="action" onclick="joinRoom()">Войти</button><p id="networkStatus"></p></div><div class="coach"><img src="ronaldo.png" alt="Криштиану Роналду"><div><strong>Поддержка</strong><p id="cheer" aria-live="polite">Верь в себя! Сиии!</p><button id="speak" type="button">Озвучить</button></div></div><strong>История ходов</strong><div id="moves"></div></aside></section></main>
+.piece{width:91%;height:91%;display:block;filter:drop-shadow(0 2px 1px #18251e38)}.piece.w{fill:#fff4d9;stroke:#594c38;color:#594c38}.piece.b{fill:#263932;stroke:#101e19;color:#c0cfb9}.sq.white,.sq.black{text-shadow:none}.action .piece{width:42px;height:42px}.coach{margin-top:20px;display:flex;align-items:center;gap:12px;background:#30463c;border-radius:12px;padding:12px;overflow:hidden}.coach img{width:72px;height:80px;object-fit:cover;object-position:top;border-radius:10px;animation:coachBob 2.4s ease-in-out infinite}.coach strong{display:block;color:#ffdc91}.coach p{margin:4px 0;font-size:14px}.coach button{background:none;border:0;color:#c2d2c5;cursor:pointer;padding:0;font-size:12px;text-decoration:underline}@keyframes coachBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){.coach img{animation:none}}body{padding-bottom:150px}.mascot-track{position:fixed;bottom:0;left:0;right:0;height:145px;z-index:5;pointer-events:none;overflow:hidden}.mascot-runner{position:absolute;bottom:4px;left:0;width:220px;height:135px;will-change:transform}.ron-model{position:absolute;bottom:0;left:0;height:130px;width:82px;overflow:visible}.leg-front,.leg-back{transform-origin:49px 101px;transform-box:view-box}.leg-front{animation:stepFront .65s ease-in-out infinite alternate}.leg-back{animation:stepBack .65s ease-in-out infinite alternate}.arm-front,.arm-back{transform-box:view-box;transform-origin:50px 48px}.arm-front{animation:stepBack .65s ease-in-out infinite alternate}.arm-back{animation:stepFront .65s ease-in-out infinite alternate}.shin{transform-box:view-box;transform-origin:52px 125px;animation:knee .65s ease-in-out infinite alternate}.leg-back .shin{animation-direction:alternate-reverse}@keyframes stepFront{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}@keyframes stepBack{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}@keyframes knee{from{transform:rotate(0)}to{transform:rotate(12deg)}}.mascot-bubble{position:absolute;left:78px;bottom:55px;max-width:140px;padding:9px 11px;background:#fff2cf;color:#26382d;font:600 13px/1.35 system-ui;border-radius:13px;box-shadow:0 3px 12px #0003;transition:opacity .25s}.mascot-bubble:before{content:"";position:absolute;left:-7px;top:17px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:9px solid #fff2cf}.mascot-toggle{position:fixed;right:8px;bottom:125px;pointer-events:auto;background:#30463c;color:#fff4d9;border:1px solid #72947d;border-radius:50%;width:26px;height:26px;cursor:pointer}.mascot-track.paused .ron-model *{animation-play-state:paused!important}.mascot-track.hidden .mascot-runner{display:none}.mascot-track.hidden{height:36px}.mascot-track.hidden .mascot-toggle{bottom:8px;width:auto;border-radius:8px;padding:0 8px} @media(prefers-reduced-motion:reduce){.ron-model *{animation:none!important}}</style>
+<main><header><div><h1>Шахматы</h1><small>Партия на одном устройстве</small></div></header><section><div id="board"></div><aside><div id="status"></div><small>Выберите фигуру и клетку для хода.</small><p><button class="action" onclick="undo()">Отменить ход</button><button class="action" onclick="reset()">Новая партия</button></p><div id="online"><hr><strong>Сетевая игра</strong><p><button class="action" onclick="createRoom()">Создать комнату</button></p><input id="roomCode" placeholder="Код комнаты" maxlength="12"><button class="action" onclick="joinRoom()">Войти</button><p id="networkStatus"></p></div><strong>История ходов</strong><div id="moves"></div></aside></section></main><div class="mascot-track" aria-label="Анимированный персонаж Роналду">
+<div class="mascot-runner">
+<svg class="ron-model" viewBox="0 0 100 160" aria-hidden="true">
+<defs>
+<linearGradient id="skin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f6c39b"/><stop offset="1" stop-color="#ba7955"/></linearGradient>
+<linearGradient id="shirt" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ed5146"/><stop offset="1" stop-color="#a8202b"/></linearGradient>
+</defs>
+<ellipse cx="50" cy="155" rx="28" ry="4" fill="#111d18" opacity=".35"/>
+<g class="leg-back">
+<path d="M37 99 L51 101 L45 127 L35 126Z" fill="#e1a47d"/>
+<g class="shin"><path d="M35 123 L46 125 L42 144 L32 143Z" fill="#bf2932"/><path d="M32 140 L43 142 L44 150 Q32 154 22 150 L23 146Z" fill="#f3e7d0" stroke="#39413a" stroke-width="1.5"/></g>
+</g>
+<g class="leg-front">
+<path d="M49 101 L64 99 L65 126 L53 128Z" fill="url(#skin)"/>
+<g class="shin"><path d="M53 124 L65 123 L68 144 L56 146Z" fill="#d7383d"/><path d="M56 141 L68 141 L77 147 Q81 153 68 153 L55 150Z" fill="#f8edd6" stroke="#39413a" stroke-width="1.5"/></g>
+</g>
+<g class="arm-back"><path d="M35 48 Q25 49 23 62 L18 80 Q18 86 24 88 Q29 89 31 82 L39 62Z" fill="url(#skin)"/><path d="M38 43 Q25 43 23 59 L34 65 L44 52Z" fill="#c92e37"/></g>
+<path d="M35 84 L64 84 L69 105 L52 109 L49 101 L45 109 L29 105Z" fill="#243a37" stroke="#152722" stroke-width="1.5"/>
+<path d="M39 40 Q49 36 61 41 L69 48 L63 87 Q49 93 34 87 L30 51Z" fill="url(#shirt)" stroke="#92242a" stroke-width="1.5"/>
+<path d="M39 41 Q49 52 60 41" fill="none" stroke="#e9c69a" stroke-width="3"/>
+<path d="M33 53 L36 82 M65 54 L61 83" stroke="#e95c4e" stroke-width="2" fill="none"/>
+<text x="49" y="75" text-anchor="middle" fill="#ffe4a3" font-size="21" font-family="Arial" font-weight="bold">7</text>
+<circle cx="60" cy="53" r="3" fill="#e7bf6d"/>
+<g class="arm-front"><path d="M61 46 Q73 45 76 60 L81 78 Q82 85 77 88 Q71 91 68 84 L61 65Z" fill="url(#skin)" stroke="#ad704f" stroke-width="1"/>
+<path d="M60 42 Q73 42 76 58 L64 63 L58 50Z" fill="#e43f3c"/>
+<path d="M64 60 L75 56" stroke="#e8c179" stroke-width="3"/>
+<ellipse cx="76" cy="84" rx="5" ry="7" fill="url(#skin)"/></g>
+<path d="M42 31 L57 30 L59 42 Q49 48 40 40Z" fill="url(#skin)"/>
+<path d="M34 14 Q40 3 55 6 Q68 8 68 23 L64 32 Q60 40 51 39 Q39 38 35 27Z" fill="url(#skin)" stroke="#a36a4c" stroke-width="1.2"/>
+<ellipse cx="34" cy="24" rx="4" ry="6" fill="#d99a72"/>
+<path d="M33 21 Q28 11 36 5 Q42 -1 56 2 Q70 2 70 15 Q63 12 60 8 Q47 14 38 13 L37 22Z" fill="#302820"/>
+<path d="M36 8 Q46 2 58 5 M39 10 Q51 4 63 7" fill="none" stroke="#554435" stroke-width="2" stroke-linecap="round"/>
+<path d="M43 18 L50 17 M56 17 L63 18" stroke="#493329" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="47" cy="21" rx="2" ry="1.6" fill="#302820"/><ellipse cx="60" cy="21" rx="2" ry="1.6" fill="#302820"/>
+<path d="M54 21 L52 27 L56 27" fill="none" stroke="#a96c4b" stroke-width="1.3"/>
+<path d="M46 30 Q53 35 60 29 Q55 38 48 33Z" fill="#804535"/><path d="M48 30 Q54 33 59 30" stroke="#fff1d4" stroke-width="2" fill="none"/>
+</svg>
+<div class="mascot-bubble" id="mascotBubble" aria-live="polite"></div>
+</div>
+<button class="mascot-toggle" type="button" id="mascotToggle" aria-label="Скрыть персонажа">×</button>
+</div>
 <dialog id="promotion"><p>Выберите фигуру</p><div id="choices"></div></dialog>
 <script>
 const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
@@ -51,13 +91,24 @@ async function sync(){if(!room||busy)return;try{let j=await api('state',{code:ro
 async function sendMove(m,pr){if(busy)return;busy=true;try{await api('move',{code:room,token,version,m,pr});version=-1}catch(e){ns.textContent=e.message;version=-1}finally{busy=false;await sync()}}
 function newOnline(){room=null;token=null;ready=false;version=0;ns.textContent='Локальная партия';reset()}
 setInterval(sync,1200);
-const cheers=['Верь в себя! Сиии!','Каждый ход — новый шанс!','Держи фокус!','Тренируйся и становись сильнее!','До конца партии ещё всё возможно!'];
-let cheerIndex=0;
-function sayCheer(){cheerIndex=(cheerIndex+1)%cheers.length;document.querySelector('#cheer').textContent=cheers[cheerIndex]}
-setInterval(sayCheer,12000);
-document.querySelector('#speak').onclick=()=>{if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(cheers[cheerIndex]);u.lang='ru-RU';speechSynthesis.speak(u)}};
+const lines=[
+'«Сиии!»',
+'Талант без труда ничего не даёт.',
+'Верь в мечту и много работай.',
+'Мне нравится побеждать — я много работаю ради этого.',
+'Упорство помогает достигать целей.',
+'Каждый день можно стать лучше.'
+];
+const runner=document.querySelector('.mascot-runner'), track=document.querySelector('.mascot-track'), bubble=document.querySelector('#mascotBubble'), toggle=document.querySelector('#mascotToggle');
+let lineIndex=0, hidden=false, start=performance.now(), pausedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+bubble.textContent=lines[0];
+function moveMascot(t){if(!hidden&&!pausedMotion){let span=Math.max(0,innerWidth-230),phase=((t-start)/12000)%2,back=phase>1,progress=back?2-phase:phase;runner.style.transform='translateX('+Math.round(span*progress)+'px)';runner.querySelector('svg').style.transform=back?'scaleX(-1)':''}requestAnimationFrame(moveMascot)}
+requestAnimationFrame(moveMascot);
+setInterval(()=>{if(!hidden){lineIndex=(lineIndex+1)%lines.length;bubble.textContent=lines[lineIndex]}},9000);
+toggle.onclick=()=>{hidden=!hidden;track.classList.toggle('hidden',hidden);toggle.textContent=hidden?'Роналду':'×';toggle.setAttribute('aria-label',hidden?'Показать персонажа':'Скрыть персонажа')};
 reset();
 </script></html>
+
 
 
 
