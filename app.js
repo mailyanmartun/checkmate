@@ -2,7 +2,7 @@ const glyph={w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'},b:{k:'♚',q:'�
 const players=[["Courtois", "COURTOIS", 1], ["Lunin", "LUNIN", 13], ["Asencio", "ASENCIO", 2], ["Militão", "MILITAO", 3], ["Huijsen", "HUIJSEN", 4], ["Trent", "TRENT", 12], ["Konaté", "KONATE", 16], ["Cucurella", "CUCURELLA", 17], ["Carreras", "CARRERAS", 18], ["Rüdiger", "RUDIGER", 22], ["F. Mendy", "MENDY", 23], ["Dumfries", "DUMFRIES", 24], ["Bellingham", "BELLINGHAM", 5], ["Camavinga", "CAMAVINGA", 6], ["Valverde", "VALVERDE", 8], ["Tchouaméni", "TCHOUAMENI", 14], ["Güler", "GULER", 15], ["Bernardo", "BERNARDO", 20], ["Thiago", "THIAGO", 27], ["Brahim", "BRAHIM", 21], ["Vini Jr.", "VINI", 7], ["Endrick", "ENDRICK", 9], ["Mbappé", "MBAPPE", 10], ["Rodrygo", "RODRYGO", 11], ["C. Espí", "ESPI", 19], ["Diomande", "DIOMANDE", 25]];
 const barcaStart=players.length;
 players.push(...[["Joan García", "https://www.fcbarcelona.com/photo-resources/2026/07/21/76e07caa-8cb7-47bb-8110-f83e5046b65e/01-Joan_Garcia-BLUE.jpg?width=470&height=470", 1], ["Cancelo", "https://www.fcbarcelona.com/photo-resources/2026/11/16/c8ad7067-9d63-43b7-8657-76a33a5cfc3e/2610_FUT_MASC_Web_Fitxes_Jugadors_Banner_16_9_01_Cancelo_B.png?width=470&height=470", 2], ["Balde", "https://www.fcbarcelona.com/photo-resources/2026/07/21/f8b0225c-2508-431c-baca-b66b97ec6e8e/03-Balde-BLUE.jpg?width=470&height=470", 3], ["Cubarsí", "https://www.fcbarcelona.com/photo-resources/2026/11/16/3fd54cdd-21db-4281-9e21-3eeeb31e4046/2610_FUT_MASC_Web_Fitxes_Jugadors_Banner_16_9_01_Cubars-_B.png?width=470&height=470", 5], ["Gavi", "https://www.fcbarcelona.com/photo-resources/2026/07/21/1691acd3-0765-4dfc-9296-a3320c24240a/06-Gavi-BLUE.jpg?width=470&height=470", 6], ["Fermín", "https://www.fcbarcelona.com/photo-resources/2026/11/16/5be41eac-52db-49a3-8870-fc45fdf89d49/2610_FUT_MASC_Web_Fitxes_Jugadors_Banner_16_9_01_Fermin_B.png?width=470&height=470", 7], ["Pedri", "https://www.fcbarcelona.com/photo-resources/2026/11/16/182e1d8a-7642-465c-89d1-62e63c8938ae/2610_FUT_MASC_Web_Fitxes_Jugadors_Banner_16_9_01_Pedri_A-1-.png?width=470&height=470", 8], ["Lamine Yamal", "https://www.fcbarcelona.com/photo-resources/2026/07/21/323ae443-f58c-4e3d-bad5-e026d3175e81/10-Lamine-BLUE.jpg?width=470&height=470", 10], ["Raphinha", "https://www.fcbarcelona.com/photo-resources/2026/07/21/52cf522f-f115-4e64-8b22-6979d3687fae/11-Raphinha-RED.jpg?width=470&height=470", 11], ["Christensen", "https://www.fcbarcelona.com/photo-resources/2026/07/21/7b358e10-138f-4526-8cf8-34a26d6797c8/15-Christensen-RED.jpg?width=470&height=470", 15], ["Gerard Martín", "https://www.fcbarcelona.com/photo-resources/2026/07/21/a37cf202-c22c-416d-87d7-e02cd73e39ad/18-Martin-BLUE.jpg?width=470&height=470", 18], ["Dani Olmo", "https://www.fcbarcelona.com/photo-resources/2026/07/21/a150d470-f7ea-46d9-9f4d-a6295fef9d8d/20-Olmo-BLUE.jpg?width=470&height=470", 20], ["De Jong", "https://www.fcbarcelona.com/photo-resources/2026/07/21/c6f44c49-1532-4041-bf76-0b80d48c2680/21-De_Jong-RED.png?width=470&height=470", 21], ["Marc Bernal", "https://www.fcbarcelona.com/photo-resources/2026/07/21/e026c314-3284-4509-aae8-aac9f929c8e2/22-Bernal-BLUE.jpg?width=470&height=470", 22], ["Koundé", "https://www.fcbarcelona.com/photo-resources/2026/07/21/a51ceaf6-fd5e-495d-8217-322e7c319888/23-Kounde-RED.jpg?width=470&height=470", 23], ["Eric García", "https://www.fcbarcelona.com/photo-resources/2026/07/21/b5cf8356-d686-4b7b-bf99-343f7c2a4454/24-Eric_Garcia-BLUE.jpg?width=470&height=470", 24], ["Gabriel Jesus", "https://www.fcbarcelona.com/photo-resources/2026/09/03/20781c6e-5186-47ce-aa0c-f2d90c4d5085/09-Gabriel_Jesus-red.jpg?width=470&height=470", 9], ["Adeyemi", "https://www.fcbarcelona.com/photo-resources/2026/07/24/d7f6ac8e-1dd3-4cd5-9a79-6d2b1c3b21c0/00-Adeyemi-BLUE.jpg?width=470&height=470", 14], ["Gordon", "https://www.fcbarcelona.com/photo-resources/2026/07/21/e22ebbbd-4707-423c-89f6-4ce7bbc34559/00-Gordon-RED.jpg?width=470&height=470", 17]]);
-players.push(...[["Szczęsny", "", 13], ["Xavi Espart", "", 12], ["Brian Fariñas", "", 4], ["Rodrigo", "", 16], ["Bardghji", "", 19], ["Bisiwu", "", 27]]);
+players.push(...[["Szczęsny", "", 13], ["Xavi Espart", "", 12], ["Brian Fariñas", "", 4], ["Rodri", "", 16], ["Bardghji", "", 19], ["Bisiwu", "", 27]]);
 players.push(['Livaković','',25],['Hamza Abdelkarim','',29]);
 const homeIds=[3,14,20,22,0,23,12,9,2,4,5,13,15,16,8,7];
 const awayIds=[14,2,3,7,0,8,15,9,1,6,4,11,12,16,5,17].map(i=>barcaStart+i);
@@ -37,6 +37,9 @@ function replay(records,roster){let st=initialState(roster);for(const entry of r
 async function request(action,data){let res=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let j=await res.json();if(!res.ok){let e=Error(j.error||'Ошибка соединения');e.status=res.status;throw e}return j}
 
 const defaultRoster=()=>({home:[...homeIds],away:[...awayIds]});
+function loadRoster(){try{let r=JSON.parse(localStorage.getItem('matchday-lineup-v2'));let valid=(a,lo,hi)=>Array.isArray(a)&&a.length===16&&new Set(a).size===16&&a.every(n=>Number.isInteger(n)&&n>=lo&&n<hi);return r&&valid(r.home,0,barcaStart)&&valid(r.away,barcaStart,players.length)?r:defaultRoster()}catch{return defaultRoster()}}
+function rememberRoster(r){try{localStorage.setItem('matchday-lineup-v2',JSON.stringify(r))}catch{}}
+
 const legends=[
  {name:'Криштиану Роналду',sport:'Футбол',color:['#ed5146','#a8202b'],skin:['#f6c39b','#ba7955'],style:'ronaldo',quotes:['«Сиии!»','Мне нравится побеждать, потому что я много работаю ради этого.'],source:'https://tribuna.com/en/news/realmadrid-2020-05-29-i-like-to-win-trophies-because-i-work-hard-for-that-cristiano-ronaldos-exclusive-intervie/'},
  {name:'Лионель Месси',sport:'Футбол',color:['#a6d9f5','#4a89bf'],skin:['#f3bf98','#b87956'],style:'messi',quotes:['В жизни есть вещи гораздо важнее результата.','Нужно продолжать стараться и бороться.'],source:'https://www.moneycontrol.com/education/quote-of-the-day-by-football-legend-lionel-messi-there-are-more-important-things-in-life-than-article-13884435.html'},
@@ -78,19 +81,41 @@ function Figure({col,t}){
   h('g',{strokeWidth:1.9,strokeLinejoin:'round',strokeLinecap:'round'},h('path',{d:paths[t]}),t==='q'?[16,25,39,48].map((x,i)=>h('circle',{key:x,cx:x,cy:[18,13,13,18][i],r:3})):null,
    h('path',{d:details[t],fill:'none',className:'figure-detail'}),h('path',{d:'M20 44 H44 L47 49 V52 H17 V49Z'}),h('path',{d:'M16 53 H48 L50 57 H14Z'})));
 }
-function SquadEditor({roster,onSave,onClose}){
- const [draft,setDraft]=useState(()=>({home:[...roster.home],away:[...roster.away]})),[side,setSide]=useState('home');
+const extraPhotos={
+  46:'https://www.fcbarcelona.com/photo-resources/2026/11/16/7fa75c4a-a8f5-4124-9b77-749eb2f4e035/2610_FUT_MASC_Web_Fitxes_Jugadors_Banner_16_9_01_Xavi_A.png?width=470&height=470',
+  45:'https://www.fcbarcelona.com/photo-resources/2026/07/21/eb96038d-1fc9-4a98-8f40-b81944d057e6/25-Szczesny-RED.jpg?width=470&height=470',
+  47:'https://www.fcbarcelona.com/photo-resources/2026/09/03/05fbff19-0b97-49bb-ac8b-92f1c816da51/04-Brian_Farinas-red.jpg?width=470&height=470',
+  48:'https://www.fcbarcelona.com/photo-resources/2026/08/18/4ad1a791-ce44-4734-bc29-e8cb8c4cf82e/00-Rodri-grana.png?width=470&height=470',
+  49:'https://www.fcbarcelona.com/photo-resources/2026/07/21/bf80b46d-292c-4dea-b240-e63ad38d17b1/28-Bardghji-BLUE.jpg?width=470&height=470',
+  50:'https://www.fcbarcelona.com/photo-resources/2026/08/04/63e8788b-a4e5-4d96-9dcb-718e9ef0f9c6/00-Bisiwu-red.jpg?width=470&height=470',
+  51:'https://www.fcbarcelona.com/photo-resources/2026/08/26/364ac22a-cb07-44fb-8a38-4eb9385e0eb7/Livakovic-blau.png?width=470&height=470',
+  52:'https://www.fcbarcelona.com/photo-resources/2026/09/03/15566d63-53d3-4b35-8077-437adcaa1ed2/29-Hamza-blue.jpg?width=470&height=470'
+};
+function photoUrl(id){let slug=players[id][1];return id>=barcaStart?(slug||extraPhotos[id]||''):'https://assets.realmadrid.com/is/image/realmadrid/'+slug+'_CARITA_1500X2000?$Desktop$&fit=wrap&wid=288&hei=384'}
+function Portrait({id}){
+ const [failed,setFailed]=useState(false),src=photoUrl(id);
+ return h('span',{className:'portrait '+(id>=barcaStart?'barca':'madrid')},
+  h('span',{className:'portrait-fallback','aria-hidden':true},h('svg',{viewBox:'0 0 64 64'},h('circle',{cx:32,cy:23,r:12}),h('path',{d:'M8 61 Q9 40 32 40 Q55 40 56 61Z'}))),
+  src&&!failed?h('img',{src,alt:'',onError:()=>setFailed(true),loading:'lazy'}):null);
+}
+function SquadEditor({roster,onSave,onClose,inRoom}){
+ const [draft,setDraft]=useState(()=>({home:[...roster.home],away:[...roster.away]})),[side,setSide]=useState('home'),[slot,setSlot]=useState(0);
  const range=side==='home'?Array.from({length:barcaStart},(_,i)=>i):Array.from({length:players.length-barcaStart},(_,i)=>i+barcaStart);
- const slots=['Ладья a','Конь b','Слон c','Ферзь d','Король e','Слон f','Конь g','Ладья h','Пешка a','Пешка b','Пешка c','Пешка d','Пешка e','Пешка f','Пешка g','Пешка h'];
- function change(i,id){setDraft(old=>{let next={home:[...old.home],away:[...old.away]},a=next[side],j=a.indexOf(id);if(j>=0)a[j]=a[i];a[i]=id;return next})}
- return h('div',{className:'promo',role:'dialog','aria-modal':true,'aria-label':'Редактор составов'},h('div',{className:'squad-editor'},
-  h('h2',null,'Составы команд'),h('p',null,'Выберите игроков для каждой фигуры. При сохранении партия начнётся заново.'),
-  h('div',{className:'editor-tabs'},...['home','away'].map(k=>h('button',{key:k,className:'action '+(side===k?'active':''),onClick:()=>setSide(k)},k==='home'?'Real Madrid':'FC Barcelona'))),
-  h('div',{className:'editor-grid'},...draft[side].map((id,i)=>h('label',{key:i},h('span',null,slots[i]),h('select',{value:id,onChange:e=>change(i,Number(e.target.value))},...range.map(n=>h('option',{key:n,value:n},players[n][0]+' · '+players[n][2])))))),
-  h('p',null,h('button',{className:'action',onClick:()=>setDraft(defaultRoster())},'По умолчанию'),h('button',{className:'action',onClick:()=>onSave(draft)},'Сохранить и начать'),h('button',{className:'action',onClick:onClose},'Отмена'))));
+ const roles=['r','n','b','q','k','b','n','r',...Array(8).fill('p')];
+ function change(id){setDraft(old=>{let next={home:[...old.home],away:[...old.away]},a=next[side],j=a.indexOf(id);if(j>=0)a[j]=a[slot];a[slot]=id;return next})}
+ return h('div',{className:'promo',role:'dialog','aria-modal':true,'aria-label':'Редактор составов'},h('div',{className:'squad-editor visual-editor'},
+  h('div',{className:'editor-heading'},h('div',null,h('h2',null,'Выбор состава'),h('p',null,'Выбери место в составе, затем нажми на фотографию игрока.')),h('button',{className:'close-editor',onClick:onClose,'aria-label':'Закрыть'},'×')),
+  h('div',{className:'editor-tabs'},...['home','away'].map(k=>h('button',{key:k,className:'team-tab '+(side===k?'active':''),onClick:()=>{setSide(k);setSlot(0)}},k==='home'?'Real Madrid':'FC Barcelona'))),
+  h('h3',null,'На доске'),h('div',{className:'lineup-grid'},...draft[side].map((id,i)=>h('button',{key:i,className:'slot-card '+(slot===i?'active':''),onClick:()=>setSlot(i),'aria-pressed':slot===i},
+   h(Portrait,{key:id,id}),h('span',{className:'slot-role'},glyph.w[roles[i]]+' '+roleNames[roles[i]]),h('strong',null,players[id][0])))),
+  h('h3',null,'Игроки · место '+(slot+1)+' · '+roleNames[roles[slot]]),
+  h('div',{className:'pool-grid'},...range.map(id=>h('button',{key:id,className:'pool-card '+(draft[side][slot]===id?'active':''),onClick:()=>change(id),'aria-pressed':draft[side][slot]===id},
+   h(Portrait,{id}),h('strong',null,players[id][0]),h('small',null,draft[side].includes(id)?'В составе':'№ '+players[id][2])))),
+  inRoom?h('p',{className:'editor-note'},'Сохранение завершит твоё участие в текущей комнате. Для сетевой игры создай новую комнату.'):null,
+  h('div',{className:'editor-actions'},h('button',{className:'action',onClick:()=>setDraft(defaultRoster())},'По умолчанию'),h('button',{className:'action save-editor',onClick:()=>onSave(draft)},'Сохранить и начать'),h('button',{className:'action',onClick:onClose},'Отмена'))));
 }
 function App(){
- const [roster,setRoster]=useState(defaultRoster),[editing,setEditing]=useState(false);
+ const [roster,setRoster]=useState(loadRoster),[editing,setEditing]=useState(false);
  const [records,setRecords]=useState([]),[selected,select]=useState(null),[room,setRoom]=useState(null),[ready,setReady]=useState(false),[code,setCode]=useState(''),[message,setMessage]=useState(''),[promotion,setPromotion]=useState(null),[busy,setBusy]=useState(false);
  const busyRef=useRef(false),roomRef=useRef(room);roomRef.current=room;
  const state=useMemo(()=>replay(records,roster),[records,roster]);
@@ -139,19 +164,19 @@ function App(){
   if(p){
    let id=state.ids[r][c],col=color(p),t=type(p),[nm,slug,num]=players[id],url=id>=barcaStart?slug:'https://assets.realmadrid.com/is/image/realmadrid/'+slug+'_CARITA_1500X2000?$Desktop$&fit=wrap&wid=288&hei=384';
    tokens.push(h('button',{key:col+'-'+id,className:'token',style:{left:ci*12.5+'%',top:ri*12.5+'%'},onClick:()=>click(r,c),'aria-label':name([r,c])+' '+nm+' '+roleNames[t],title:nm+' · '+roleNames[t]},
-    h('span',{className:'player-card '+col},h(Figure,{col,t}),h('span',{className:'player-name'},nm),h('span',{className:'figure-label'},roleNames[t]))));
+    h('span',{className:'player-card '+col},h(Portrait,{key:id,id}),h('span',{className:'role-badge','aria-hidden':true},glyph.w[t]),h('span',{className:'player-name'},nm),h('span',{className:'figure-label'},roleNames[t]))));
   }
  }
  const status=!options.length?(checked?'Мат':'Пат · Ничья'):(state.turn==='w'?'Белые ходят':'Чёрные ходят')+(checked?' · Шах':'');
  return h(React.Fragment,null,
   h('main',null,h('header',null,h('div',null,h('div',{className:'eyebrow'},'⚽  MADRID MATCHDAY · 2026/27'),h('h1',null,'Шахматный стадион'),h('small',null,'Real Madrid · FC Barcelona'))),
    h('section',null,h('div',{id:'board'},...squares,...tokens),
-    h('aside',null,h('div',{id:'status'},status),h('small',null,'Выберите фигуру и клетку для хода.'), h('p',null,h('button',{className:'action',disabled:!!room,onClick:()=>setEditing(true)},'Изменить составы')),
+    h('aside',null,h('div',{id:'status'},status),h('small',null,'Выберите фигуру и клетку для хода.'), h('p',null,h('button',{className:'action',onClick:()=>setEditing(true)},'Изменить составы')),
      h('p',null,h('button',{className:'action',onClick:undo,disabled:!!room},'Отменить ход'),h('button',{className:'action',onClick:resetGame},'Новая партия')),
      h('div',{id:'online'},h('strong',null,'Сетевая игра'),h('p',null,h('button',{className:'action',onClick:()=>enter('create'),disabled:busy},'Создать комнату')),
       h('input',{id:'roomCode',value:code,onChange:e=>setCode(e.target.value.toUpperCase()),placeholder:'Код комнаты',maxLength:12}),h('button',{className:'action',onClick:()=>enter('join'),disabled:busy},'Войти'),h('p',{id:'networkStatus',role:'status'},message)),
      h('strong',null,'История ходов'),h('div',{id:'moves'},records.map((e,i)=>(i%2===0?(i/2+1)+'. ':'')+name(e.m.from)+'–'+name(e.m.to)+'  ').join(''))))),
-  editing?h(SquadEditor,{roster,onClose:()=>setEditing(false),onSave:r=>{setRoster(r);setRecords([]);select(null);setEditing(false)}}):null,
+  editing?h(SquadEditor,{roster,inRoom:!!room,onClose:()=>setEditing(false),onSave:r=>{if(room){setRoom(null);setReady(false);setMessage('Состав сохранён. Создай новую комнату для сетевой игры.')}rememberRoster(r);setRoster(r);setRecords([]);select(null);setEditing(false)}}):null,
   promotion?h('div',{className:'promo'},h('div',null,h('p',null,'Выберите превращение пешки'),...['q','r','b','n'].map(t=>h('button',{key:t,className:'action',onClick:()=>commit(promotion,t)},glyph[state.turn][t]+' '+roleNames[t])),h('button',{className:'action',onClick:()=>setPromotion(null)},'Отмена'))):null,
   h(Mascot));
 }

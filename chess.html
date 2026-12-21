@@ -44,4 +44,27 @@ button:focus-visible{outline:2px solid #f5cf7a}
 .mascot-bubble{bottom:42px;max-width:175px;font-size:12px;pointer-events:auto}.mascot-bubble strong,.mascot-bubble span,.mascot-bubble a{display:block}.mascot-bubble a{font-size:10px;color:#51614e;margin-top:3px}.legend-select{position:fixed;right:40px;bottom:118px;pointer-events:auto;font-size:11px;max-width:180px;padding:5px}
 .mascot-runner{width:265px}@keyframes wander{from{left:0}to{left:calc(100% - 275px)}}
 @media(max-width:680px){.player-name,.b .player-name{font-size:clamp(6px,1.55vw,10px)}.figure-label{font-size:clamp(6px,1.3vw,9px)}.player-card{border-radius:6px}.editor-grid{gap:7px}.editor-grid select{font-size:12px}}
-</style></head><body><div id="root"></div><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script><script src="/app.js"></script></body></html>
+
+/* Portraits and lineup selection */
+.portrait{display:block;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9e3ed,#8194af);width:100%;height:100%;isolation:isolate}
+.portrait.barca{background:linear-gradient(145deg,#aabce6,#773b63)}
+.portrait-fallback{position:absolute;inset:0;display:grid;place-items:center;opacity:.65}
+.portrait-fallback svg{width:85%;height:85%;fill:#455a77}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;z-index:1}
+.token .player-card{display:block;inset:4% 5% 5%!important;border-radius:8px;background:#d7e1ed;border:1px solid #e6d9bb;overflow:hidden}
+.token .portrait{height:100%;width:100%}
+.token .role-badge{z-index:2;background:#18263e;color:#ffe9ac;border:1px solid #e7cc88;font:700 clamp(13px,2.1vw,25px)/1 Georgia;padding:2px 3px;border-radius:0 4px 0 6px}
+.token .player-name,.token .b .player-name{position:absolute;bottom:0;left:0;z-index:2;background:#1a2841e8;color:#fff4d8;font:750 clamp(7px,1vw,12px)/1.2 system-ui;padding:2px 1px;width:100%;text-align:center}
+.token .figure-label{position:absolute;top:2px;left:2px;z-index:2;background:#18263ec9;color:#fff1cf;border-radius:3px;padding:1px 2px;font:650 clamp(6px,.65vw,9px)/1.1 system-ui}
+.visual-editor{width:min(920px,96vw);max-height:92vh;padding:clamp(12px,2.5vw,24px);background:#17243a;border:1px solid #687c99;color:#eef3fb}
+.editor-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.editor-heading p{margin:5px 0 12px;color:#c6d3e4;font-size:14px}
+.close-editor,.team-tab,.slot-card,.pool-card{cursor:pointer;color:inherit;font:inherit;border:1px solid #526782;background:#243550;border-radius:9px}
+.close-editor{font-size:23px;line-height:1;padding:6px 11px}.editor-tabs{display:flex;gap:8px}.team-tab{padding:9px 16px;font-weight:700}.team-tab.active,.slot-card.active,.pool-card.active{border-color:#f5ce75;box-shadow:0 0 0 2px #f5ce75;background:#354763}
+.visual-editor h3{margin:17px 0 9px;font-size:16px;color:#ffe3a2}
+.lineup-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+.slot-card,.pool-card{padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;overflow:hidden;text-align:center}
+.slot-card .portrait,.pool-card .portrait{height:auto;aspect-ratio:1/1;border-radius:5px}
+.slot-card strong,.pool-card strong{font-size:12px;line-height:1.15;overflow-wrap:anywhere}.slot-role{font-size:11px;color:#ffe3a2}.pool-card small{font-size:10px;color:#bed0e5}
+.pool-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.editor-actions{position:sticky;bottom:-24px;background:#17243a;padding:12px 0 3px;display:flex;flex-wrap:wrap;gap:5px}.save-editor{background:#f0cc79!important}.editor-note{color:#ffe0a0;font-size:13px}
+@media(max-width:680px){.lineup-grid,.pool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.token .figure-label{display:none}.token .role-badge{font-size:clamp(11px,3.2vw,20px);padding:1px 2px}.token .player-name,.token .b .player-name{font-size:clamp(6px,1.55vw,10px)}.visual-editor{max-height:94vh}.editor-actions{bottom:-12px}}
+</style></head><body><div id="root"></div><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script><script src="/app.js?v=portraits2"></script></body></html>
